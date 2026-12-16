@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hopkom 3D — Anish Roy</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#050302;--card:#0e0804;--text:#ffeadb;--mute:#cfa98c;--line:#5a2a10;--a:#ff5a00;--b:#ff9a3c;--c:#22d3ee;color-scheme:dark}
+@media not all{:root:not([data-theme="dark"]){--bg:#eef1fb;--card:#fff;--text:#0f1530;--mute:#4b5680;--line:#d5dbf3;--a:#5b3df5;--b:#0891b2;--c:#db2777;color-scheme:light}}
+:root[data-theme="light"]{--bg:#fff4ea;--card:#fff;--text:#2a1205;--mute:#7a4a2c;--line:#f0c9a8;--a:#e04e00;--b:#c2410c;--c:#0e7490;color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:14px;height:56px}
+.logo{font-weight:800;letter-spacing:.04em;background:linear-gradient(90deg,var(--b),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{display:flex;gap:16px;margin-left:auto;overflow-x:auto;font-size:14px;color:var(--mute)}
+nav a{white-space:nowrap}
+#theme{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:8px;width:34px;height:34px;cursor:pointer}
+.hero{position:relative;padding:44px 0 20px;perspective:1000px}
+.pill{display:inline-block;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:3px 12px;font-size:13px;color:var(--mute)}
+h1{font-size:clamp(42px,11vw,76px);line-height:1;margin:14px 0 8px;letter-spacing:-.02em;color:var(--b);text-shadow:1px 1px 0 var(--a),2px 2px 0 var(--a),3px 3px 0 var(--a),4px 4px 0 var(--a),5px 5px 0 var(--a),8px 12px 22px rgba(0,0,0,.5)}
+.role{font-size:clamp(18px,4.5vw,26px);font-weight:600}
+.sub{color:var(--mute);margin:0 0 24px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}
+.btn{padding:12px 22px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font:600 15px inherit;font-family:inherit;cursor:pointer;box-shadow:0 5px 0 var(--line);transition:transform .1s,box-shadow .1s}
+.btn.p{background:var(--a);border-color:var(--a);color:#fff;box-shadow:0 5px 0 #8a2f00}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #0006}
+.stage{height:260px;display:flex;align-items:center;justify-content:center;perspective:700px;position:relative;margin-top:10px}
+.floor{position:absolute;left:-10%;right:-10%;bottom:0;height:150px;transform:perspective(300px) rotateX(62deg);transform-origin:bottom;background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 28px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/28px 100%;mask-image:linear-gradient(transparent,#000);-webkit-mask-image:linear-gradient(transparent,#000);animation:fl 2s linear infinite}
+@keyframes fl{to{background-position:0 28px,28px 0}}
+.cube{width:130px;height:130px;position:relative;transform-style:preserve-3d;transform:rotateX(var(--rx,-20deg)) rotateY(var(--ry,0deg));margin-bottom:40px}
+.cube i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:19px;border:2px solid var(--b);background:color-mix(in srgb,var(--a) 35%,transparent);backdrop-filter:blur(2px);box-shadow:0 0 24px color-mix(in srgb,var(--b) 50%,transparent) inset}
+.cube i:nth-child(1){transform:translateZ(65px)}.cube i:nth-child(2){transform:rotateY(90deg) translateZ(65px)}.cube i:nth-child(3){transform:rotateY(180deg) translateZ(65px)}.cube i:nth-child(4){transform:rotateY(-90deg) translateZ(65px)}.cube i:nth-child(5){transform:rotateX(90deg) translateZ(65px)}.cube i:nth-child(6){transform:rotateX(-90deg) translateZ(65px)}
+.links{display:flex;gap:18px;flex-wrap:wrap;color:var(--b);font-weight:600}
+.clock{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:26px}
+.clock div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.clock small{color:var(--mute);display:block}.clock .v{font-size:19px;margin-top:3px;font-family:ui-monospace,Menlo,monospace}
+section{padding:56px 0 6px}
+.eyebrow{color:var(--c);font-size:12px;letter-spacing:.1em;font-weight:700;text-transform:uppercase}
+h2{font-size:32px;margin:4px 0 6px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));perspective:1000px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 1px 0 var(--line),0 2px 0 var(--line),0 3px 0 var(--line),0 4px 0 var(--line),0 18px 30px #0005;transform:rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg));transition:transform .15s ease-out;position:relative}
+.card h3{margin:0 0 4px;font-size:18px;transform:translateZ(30px)}
+.card p{margin:6px 0;color:var(--mute);font-size:15px}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:6px;padding:2px 8px;margin:8px 6px 0 0;color:var(--mute)}
+.st{color:var(--b);font-size:13px;font-weight:700}
+.rv{opacity:0;transform:perspective(900px) rotateX(-30deg) translateY(30px) translateZ(-90px);transform-origin:50% 100%;transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+label{display:block;font-size:13px;font-weight:600;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit}
+footer{margin-top:56px;border-top:1px solid var(--line);padding:22px 0;color:var(--mute);font-size:14px}
+:root:not([data-theme="light"]) body{background-image:radial-gradient(ellipse 90% 45% at 50% 0,#4a1a00,transparent),radial-gradient(ellipse 60% 30% at 50% 100%,#08303a,transparent);background-repeat:no-repeat}
+.floor{background:linear-gradient(#22d3ee77 1px,transparent 1px) 0 0/100% 28px,linear-gradient(90deg,#22d3ee77 1px,transparent 1px) 0 0/28px 100%}
+.stage::before{content:"";position:absolute;left:0;right:0;bottom:62px;height:2px;z-index:-1;background:linear-gradient(90deg,transparent,#ff5a00,transparent);box-shadow:0 0 18px 4px #ff5a00}
+.stage::after{content:"";position:absolute;width:170px;height:170px;border-radius:50%;z-index:-1;top:10px;background:radial-gradient(circle at 35% 30%,#ffb066,#ff5a00 45%,#2a0d00 80%);box-shadow:0 0 70px #ff5a00aa;opacity:.6}
+.card{border-color:#6b2f0e}
+.card:hover{border-color:var(--a);box-shadow:0 0 22px #ff5a0066,0 18px 30px #0008}
+h1{text-shadow:1px 1px 0 #c2410c,2px 2px 0 #c2410c,3px 3px 0 #9a3412,4px 4px 0 #9a3412,0 0 28px #ff5a00aa,8px 12px 22px #000a}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="#top">HOPKOM</a>
+<nav><a href="#exp">Expeditions</a><a href="#do">What I Do</a><a href="#svc">Services</a><a href="#about">About</a><a href="#book">Book</a></nav>
+<button id="theme" aria-label="Toggle theme">◐</button></div></header>
+
+<main class="wrap" id="top">
+<div class="hero">
+<span class="pill" style="border-radius:16px">Founder, Chief Executive Officer &amp; Chief Financial Officer of Hopkom</span>
+<h1>Anish Roy</h1>
+<div class="role">Adventurer, Explorer &amp; Content Creator</div>
+<p class="sub" style="margin-top:10px;max-width:620px">Building, creating and exploring with technology, AI and digital media. Based in Purba Bardhaman, West Bengal.</p>
+<div class="stage" id="stage" aria-hidden="true"><div class="floor"></div>
+<div class="cube" id="cube"><i>BUILD</i><i>CREATE</i><i>EXPLORE</i><i>INNOVATE</i><i>HOPKOM</i><i>AI</i></div></div>
+<div class="btns"><a class="btn p" href="#book">Book / Collaborate →</a><a class="btn" href="#exp">Expeditions</a><a class="btn" href="https://wa.me/917031508945" target="_blank" rel="noopener">WhatsApp</a></div>
+<div class="links"><a href="https://youtube.com/@wild-15w" target="_blank" rel="noopener">YouTube</a><a href="https://instagram.com/anishwildvanta" target="_blank" rel="noopener">Instagram</a><a href="https://x.com/AnishRoy458941" target="_blank" rel="noopener">X</a><a href="https://wa.me/917031508945" target="_blank" rel="noopener">WhatsApp</a><a href="https://t.me/man_vs_creature" target="_blank" rel="noopener">Telegram</a><a href="mailto:manvscreature@gmail.com">Email</a></div>
+<div class="clock"><div><small>Date</small><div class="v" id="date">—</div></div><div><small>Local time (IST)</small><div class="v" id="time">—</div></div><div><small>Location</small><div class="v" style="font-family:inherit;font-size:16px">Purba Bardhaman, West Bengal</div></div></div>
+</div>
+
+<section id="exp"><div class="eyebrow">Next adventures</div><h2>Upcoming Expeditions</h2><p class="sub">Planned goals, not completed yet.</p><div class="grid" id="g-exp"></div></section>
+<section id="do"><div class="eyebrow">My focus</div><h2>What I Do</h2><p class="sub">Building, creating, and experimenting with technology, AI &amp; digital media.</p><div class="grid" id="g-do"></div></section>
+<section id="svc"><div class="eyebrow">Work with me</div><h2>Services</h2><p class="sub">Creative and web work for creators and small businesses.</p><div class="grid" id="g-svc"></div></section>
+<section id="about"><div class="eyebrow">Background</div><h2>About Me</h2><p class="sub" style="max-width:680px">I’m Anish Roy, the founder, Chief Executive Officer and Chief Financial Officer of Hopkom and the creator of Man Vs Creature, an adventurer and survival enthusiast from Uday Palli, Kanchan Nagar, Purba Bardhaman. I turn real outdoor experiences into stories on camera, and I use the same hands-on approach to build creative work, AI projects and websites.</p></section>
+<section id="book"><div class="eyebrow">Get in touch</div><h2>Book &amp; Contact</h2><p class="sub">The form opens your email app with the message ready to send.</p>
+<div class="card" style="--tx:0deg;margin-bottom:16px"><h3>Direct contact</h3><p>WhatsApp: <a style="color:var(--b);font-weight:700" href="https://wa.me/917031508945" target="_blank" rel="noopener">+91 70315 08945</a></p><p>Telegram: <a style="color:var(--b);font-weight:700" href="https://t.me/man_vs_creature" target="_blank" rel="noopener">t.me/man_vs_creature</a></p><p>Email: <a style="color:var(--b);font-weight:700" href="mailto:manvscreature@gmail.com">manvscreature@gmail.com</a></p></div>
+<div class="card" style="--tx:0deg"><form id="f">
+<label for="n">Your name</label><input id="n" placeholder="Your name">
+<label for="e">Your email</label><input id="e" type="email" placeholder="you@example.com">
+<label for="s">I’m interested in</label><select id="s"><option>Collaboration / sponsorship</option><option>Video editing</option><option>Thumbnails / posters</option><option>Website</option><option>Application</option><option>Design / branding</option><option>AI chatbot / assistant</option><option>Other</option></select>
+<label for="m">Message</label><textarea id="m" rows="4" placeholder="Tell me about your project or idea…"></textarea>
+<div class="btns"><button class="btn p" type="submit">Send via email ✉</button></div></form></div></section>
+</main>
+<footer><div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px"><span>© <span id="yr">2026</span> Anish Roy · Hopkom</span><a href="#top">Back to top ↑</a></div></footer>
+
+<script>
+(function(){
+var D={
+exp:[["Friendship Peak","Upcoming","My next planned expedition, documented for the channel."],["Kanchenjunga","Future goal","One of the world’s highest peaks, on my long-term list."],["Mount Everest","Future goal","The big dream. Every expedition is a step toward it."]],
+"do":[["AI & Voice Assistant","","Hopkom development."],["Web Development","","Website & web projects."],["Content Creation","","Video, voice & social content."],["Photography & Editing","","Photo/video editing & creative work."],["Digital Projects","","Creative tech experiments."],["Education & Awareness","","Educational/religious awareness content."],["Personal Branding","","Social media & online presence."],["Future Business","","Hopkom & upcoming ventures."]],
+svc:[["Creative","","Video editing, YouTube thumbnails, posters, content planning."],["Websites","","One-page, portfolio, business, gaming, e-commerce, maintenance."],["Applications","","Android apps, web apps, custom tools."],["Design & Branding","","Logo design, brand identity, social graphics."],["Gaming & Interactive","","Game websites, interactive experiences, communities."],["AI & Innovation","","AI chatbots, voice assistants, creative ideas."]]};
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+Object.keys(D).forEach(function(k){document.getElementById("g-"+k).innerHTML=D[k].map(function(c){
+return '<div class="card"><h3>'+esc(c[0])+'</h3>'+(c[1]?'<span class="st">'+c[1]+'</span>':'')+'<p>'+esc(c[2])+'</p></div>';}).join("");});
+var tz="Asia/Kolkata";
+function tick(){var d=new Date();
+document.getElementById("date").textContent=d.toLocaleDateString("en-IN",{timeZone:tz,weekday:"short",day:"numeric",month:"short",year:"numeric"});
+document.getElementById("time").textContent=d.toLocaleTimeString("en-IN",{timeZone:tz,hour12:true});
+document.getElementById("yr").textContent=d.getFullYear();}
+tick();setInterval(tick,1000);
+document.getElementById("theme").onclick=function(){var r=document.documentElement;
+var dark=r.dataset.theme?r.dataset.theme==="dark":!matchMedia("(prefers-color-scheme: light)").matches;
+r.dataset.theme=dark?"light":"dark";};
+document.getElementById("f").onsubmit=function(ev){ev.preventDefault();
+var g=function(i){return document.getElementById(i).value;};
+var body="Name: "+g("n")+"\nEmail: "+g("e")+"\nInterest: "+g("s")+"\n\n"+g("m");
+location.href="mailto:manvscreature@gmail.com?subject="+encodeURIComponent("Inquiry: "+g("s"))+"&body="+encodeURIComponent(body);};
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+var cu=document.getElementById("cube"),st=document.getElementById("stage"),hov=false,rx=-20,ry=0,dx=0;
+st.addEventListener("pointermove",function(e){var b=st.getBoundingClientRect();hov=true;ry=((e.clientX-b.left)/b.width-.5)*360;rx=-20-((e.clientY-b.top)/b.height-.5)*60;});
+st.addEventListener("pointerleave",function(){hov=false;});
+(function loop(t){if(!hov){ry=t/25%360;rx=-20+Math.sin(t/1500)*12;}
+cu.style.setProperty("--rx",rx+"deg");cu.style.setProperty("--ry",ry+"deg");requestAnimationFrame(loop);})(0);
+document.querySelectorAll(".grid .card").forEach(function(c){
+c.addEventListener("pointermove",function(e){var b=c.getBoundingClientRect();
+c.style.setProperty("--ty",(((e.clientX-b.left)/b.width-.5)*14)+"deg");c.style.setProperty("--tx",(-((e.clientY-b.top)/b.height-.5)*14)+"deg");});
+c.addEventListener("pointerleave",function(){c.style.setProperty("--tx","0deg");c.style.setProperty("--ty","0deg");});});
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target);}});},{threshold:.1});
+document.querySelectorAll("section h2,.grid,#book .card").forEach(function(el){el.classList.add("rv");io.observe(el);});}
+})();
+</script>
+</body>
+</html>
